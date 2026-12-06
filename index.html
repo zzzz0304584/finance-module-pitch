@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>企業與事務所的月結協作</title><style>*{box-sizing:border-box}body{margin:0;background:#edf3f6;color:#1e3a5f;font:18px system-ui,sans-serif}main{max-width:1040px;padding:24px;margin:auto}nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}button,select{font:inherit;padding:8px;color:inherit;border:1px solid #93a9b9;background:white;border-radius:6px;max-width:100%}article{background:white;border-top:6px solid #0e9f9a;padding:clamp(20px,5vw,64px);min-height:60vh}h1{font-size:clamp(25px,4vw,48px);line-height:1.25;margin:0 0 25px}li{margin:.7em 0;line-height:1.55}a{color:#087a78}small{color:#51697a}@media print{nav{display:none}}</style><main><nav><button id="prev" aria-label="上一頁">上一頁</button><button id="next" aria-label="下一頁">下一頁</button><label for="pick">跳頁</label><select id="pick"></select><output id="count" aria-live="polite"></output></nav><article id="page"><h1>企業與事務所的月結協作</h1><p>企業提供一次資料，事務所覆核後批次入帳。</p></article></main><script>
+const pages=[
+['企業與事務所的月結協作','企業提供一次資料，事務所覆核後批次入帳。','募資需求 NT$100 萬'],
+['台灣已有多種帳務工具可選','鼎新 A1：憑證辨識、傳票、月底關帳、財報。','QLedger：銀行對帳、應收應付、多客戶管理與批次稽核。','算盤 Abacus：銀行對帳、客戶上傳憑證、分案及進度看板。','ezPay：開立、折讓、作廢及上傳，可作為既有發票來源。'],
+['手寫發票能辨識，難件仍要核對','鼎新 A1 支援手寫二聯式與三聯式發票，手冊仍要求檢查、必要時調整。','潦草連筆與異體字須比對原件。塗改、印章重疊及大小寫金額不一致需要確認。','統編、日期、號碼可能誤讀。斜拍、陰影、缺角及褪色可能要重拍。'],
+['辨識成文字後，憑證仍可能不完整','一張照片多張單據或跨頁 PDF 須拆分、檢查附件。','電子檔、截圖與紙本重送須查重。發票、收據及請款單須分類。','優惠、折抵、運費、不同稅別混列須核對，缺統編及附件須追補。'],
+['自動對帳最難的是辨認款項歸屬','無備註碼、代付、戶名不同或同日同額時，要查原始證據。','一筆付多張、一張分期付時，要拆分核銷、保留餘額。','手續費、代扣稅、補充保費、折讓、淨額撥款、退刷及退款須分辨原因。'],
+['稅務、例外與更正需要人員判斷','同一供應商可能有不同交易用途，需要調整科目。','應稅、零稅率、免稅、進項扣抵由有權人員覆核。','發票作廢、重開、後到折讓須連回原單。跨月、晚到及已交付資料更正要保留前後差異。'],
+['月結拖延常出現在交接與返工','從通訊軟體、郵件與紙本收齊單據，指派補件人。','核對兩邊的版本與欄位，確認匯出後是否仍要重填。','更換人員或事務所時，交付憑證、覆核及未結清單。'],
+['資料更新不完整，容易產生重工','多銀行帳戶格式不同，匯入有漏期間或重複下載的風險。','入帳、扣款及撥款日期不同，須確認最新狀態。','部分付款後要依未清餘額催款。已匯出後的交易更正或沖銷要核對批次。'],
+['把交付的月結資料變成可匯入的傳票','企業一次提供用途與原始憑證。可讀欄位先帶入，手寫難件只確認疑義欄位。','事務所覆核草稿。固定交易套用核准規則，有疑義才交例外處理。','核准後整批入帳。核對筆數、借貸合計及匯入退件，只重送修正項目。'],
+['五種做法減少事務所逐筆登打','覆核後批次匯入、交易時一次收齊、固定交易套用核准規則，三者組成首版。','交易量大的通路可評估按日或金流批次彙整，逐筆明細仍可回查。','輕量帳本承接正式帳務須確認帳簿、內控、保存與追溯。'],
+['本案要比的是完成同一批帳務要花多久','同畫面比對單據及銀行資料，將付款人不明、少付與折讓分組覆核。','核准後匯出可批次入帳的傳票及佐證。','同批實測成功入帳總工時、退件與返工，競品優劣有待驗證。'],
+['企業為何會願意多付一筆月費？','QLedger 公開月費：專業版 NT$599，會計師版 NT$2,499。','本案未稅價格假設：直客 NT$1,990；事務所平台 NT$3,000 加每啟用企業 NT$300。','用新增節時和交接價值驗證願付價格。'],
+['台灣市場有多大？','2024 年台灣有約 171.6 萬家中小企業，占全體企業 98.87%。','2026 年 1–10 月約開立 89.97 億張電子發票。','資誠等 2023 調查回收逾 1,500 份，約七成受訪企業希望透過數位轉型提升作業效率。'],
+['首批客群仍要跨工具交接','優先鎖定固定月結、企業與事務所分工、有可量測人工覆核的客群。','適配率 1%、3%、5% 的假設分別約為 1.72、5.15、8.58 萬家；採購意願待驗證。','分開追蹤可接觸、符合條件、願試用、願付費與實際付費。'],
+['人力證據支持量測重複工作','勞動部 114 年調查約 29.7 萬名全時會計助理、簿記及出納，月薪約 NT$3.8 萬。','資誠自述 2023 年 14 案使用總帳完整性測試自動化，每案每次約省 2–8 小時。屬審計特定案例。','本案企業對帳及月結效益仍須實測。'],
+['直客每月約省 9.1 小時，時間價值才抵得過月費','時薪約 NT$219，按月薪 NT$38,000 除以每月 173.3 小時的假設。','每月省 6、10、16 小時的情境，時間價值約 NT$1,315、2,192、3,508。','扣除 NT$1,990 月費後，時間價值約 −NT$675、＋NT$202、＋NT$1,518。現金節省另按實付支出變化計算。'],
+['事務所應按每所能省的人時評估','啟用 30 家企業時，規劃月費 NT$12,000。','按時薪換算，約要省 54.7 小時／所／月，約每企業 1.82 小時／月。','價格、家數及工時均為假設，企業端與事務所端工時分開量測。'],
+['用同一批月結資料走完一次入帳','試點鎖定一家企業、一家事務所及一種傳票匯入格式。','取得真實範本及科目代碼，收集憑證、銀行入帳和交易用途。','覆核規則與例外，核對成功筆數、借貸合計、重複與退件。'],
+['用同一批帳務資料驗證願付價格','比較從收件到成功入帳的雙方總人時，包含補件、轉檔、覆核及退件修正。','記錄每百筆人工處理數、每批補問次數、重複傳票、錯配與漏配。','確認品質門檻並取得帶價格的試用或付費證據。']
+];
+const pick=document.getElementById('pick'),page=document.getElementById('page'),count=document.getElementById('count'),prev=document.getElementById('prev'),next=document.getElementById('next');let current=0;
+pages.forEach(([title],i)=>pick.add(new Option((i+1)+'　'+title,i)));
+function show(n,write=true){current=Math.min(pages.length-1,Math.max(0,n));const [title,...points]=pages[current];const h=document.createElement('h1');h.textContent=title;const list=document.createElement('ul');for(const point of points){const li=document.createElement('li');li.textContent=point;list.append(li)}page.replaceChildren(h,list);pick.value=current;count.value=(current+1)+' / '+pages.length;prev.disabled=current===0;next.disabled=current===pages.length-1;if(write)history.replaceState(null,'','#'+(current+1));}
+prev.onclick=()=>show(current-1);next.onclick=()=>show(current+1);pick.onchange=()=>show(Number(pick.value));document.addEventListener('keydown',e=>{if(e.target.closest('button,select'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(current+(e.key==='ArrowRight'?1:-1))}});function read(){show(Number(location.hash.slice(1)||1)-1||0,false)}window.addEventListener('hashchange',read);read();
+</script></html>
